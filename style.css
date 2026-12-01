@@ -328,7 +328,7 @@ main { padding: 20px 16px 48px; }
   background: rgba(0,0,0,.65);
   display: grid;
   place-items: center;
-  padding: 1.5vmin;
+  padding: 5vmin;
   z-index: 50;
   animation: fade .25s ease;
 }
