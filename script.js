@@ -197,7 +197,7 @@
     area.closest(".reveal-card").classList.toggle("has-game", !!prompt.game);
     area.closest(".reveal-card").classList.remove("spotlight");
     if (prompt.game) prompt.game(area);
-    openOverlay("revealOverlay");
+    openOverlay("revealOverlay", GAME_RESERVE[state.prompts[i]] || 0);
     $("closeRevealBtn").focus();
     if (celebrate) {
       confetti();
@@ -205,7 +205,33 @@
     }
   }
 
-  function openOverlay(id) { $(id).hidden = false; }
+  // Extra natural-height room per game for results that appear later, so nothing shifts or overflows mid-game.
+  const GAME_RESERVE = { roulette: 60, coin: 60, dice: 60, blackjack: 60, slots: 60, number: 50, wheel: 60 };
+  const BODY_W = 520;
+
+  // Lay the pop-up content out at its natural size, then zoom it to fill the near-fullscreen frame.
+  function fitModal(overlay, reserve) {
+    const card = overlay.querySelector(".modal");
+    const body = card.querySelector(".modal-body");
+    const cs = getComputedStyle(card);
+    const availW = card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const availH = card.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    body.style.zoom = 1;
+    body.style.minHeight = "";
+    if (reserve !== undefined) body.dataset.need = 0;
+    const need = Math.max(body.offsetHeight + (reserve || 0), Number(body.dataset.need) || 0);
+    body.dataset.need = need;
+    body.style.minHeight = need + "px";
+    body.style.zoom = Math.max(0.4, Math.min(availW / BODY_W, availH / need));
+  }
+
+  function openOverlay(id, reserve = 0) {
+    $(id).hidden = false;
+    fitModal($(id), reserve);
+  }
+  addEventListener("resize", () => {
+    document.querySelectorAll(".overlay:not([hidden])").forEach((o) => fitModal(o));
+  });
   function closeOverlay(id) { $(id).hidden = true; }
 
   // ---------- Mini-games ----------
@@ -650,14 +676,16 @@
       }
       const before = [...row.children].map((n) => [n, n.getBoundingClientRect().left]);
       row.appendChild(card);
+      // Screen px -> the card's own px (the pop-up is zoomed and may still be popping in).
+      const k = card.getBoundingClientRect().width / card.offsetWidth || 1;
       before.forEach(([n, x]) => {
-        const dx = x - n.getBoundingClientRect().left;
+        const dx = (x - n.getBoundingClientRect().left) / k;
         if (dx) n.animate([{ transform: `translateX(${dx}px)` }, { transform: "none" }], { duration: 400, easing: "ease-out" });
       });
       const s = shoe.getBoundingClientRect();
       const r = card.getBoundingClientRect();
-      const dx = s.left + s.width / 2 - (r.left + r.width / 2);
-      const dy = s.top + s.height / 2 - (r.top + r.height / 2);
+      const dx = (s.left + s.width / 2 - (r.left + r.width / 2)) / k;
+      const dy = (s.top + s.height / 2 - (r.top + r.height / 2)) / k;
       sfx.cardSlide();
       setTimeout(() => card.isConnected && sfx.cardLand(), 700);
       const fly = card.animate(

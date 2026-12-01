@@ -328,7 +328,7 @@ main { padding: 20px 16px 48px; }
   background: rgba(0,0,0,.65);
   display: grid;
   place-items: center;
-  padding: 16px;
+  padding: 1.5vmin;
   z-index: 50;
   animation: fade .25s ease;
 }
@@ -341,9 +341,11 @@ main { padding: 20px 16px 48px; }
 .modal {
   --fill: #fffaf0;
   color: #2a1a0a;
-  padding: 28px 28px 24px;
-  max-width: 560px;
+  padding: 24px;
   width: 100%;
+  height: 100%;
+  display: flex;
+  overflow: auto;
   text-align: center;
   border: 20px solid transparent;
   border-image: var(--gingerbread) 20 / 20px round;
@@ -351,7 +353,9 @@ main { padding: 20px 16px 48px; }
   transition: --fill .6s;
   animation: pop .45s cubic-bezier(.3,1.6,.5,1);
 }
-.reveal-card { max-height: calc(100vh - 32px); overflow-y: auto; }
+/* Content is laid out at a fixed natural width, then zoomed by script.js to fill the frame. */
+.modal-body { width: 520px; margin: auto; flex: none; }
+.modal-body > :last-child { margin-bottom: 0; }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } }
 .modal h2 { margin-top: 0; color: #b3231c; }
 
@@ -365,7 +369,7 @@ main { padding: 20px 16px 48px; }
   margin-bottom: 12px;
 }
 .reveal-prompt {
-  font-size: clamp(1.4rem, 4vw, 2.1rem);
+  font-size: 2.1rem;
   font-weight: 800;
   line-height: 1.3;
   margin: 8px 0 24px;
@@ -382,7 +386,7 @@ main { padding: 20px 16px 48px; }
 
 /* ---------- Mini-games ---------- */
 .reveal-card.has-game .reveal-prompt {
-  font-size: clamp(1.1rem, 3vw, 1.55rem);
+  font-size: 1.55rem;
   margin: 4px 0 14px;
 }
 .game-area {
@@ -400,7 +404,7 @@ main { padding: 20px 16px 48px; }
 .btn[hidden] { display: none; }
 .bet-black { background: linear-gradient(#444, #111); box-shadow: 0 4px 0 #000; }
 .game-result {
-  font-size: clamp(1.05rem, 2.8vw, 1.3rem);
+  font-size: 1.3rem;
   font-weight: 900;
   padding: 10px 18px;
   border-radius: 12px;
@@ -411,7 +415,7 @@ main { padding: 20px 16px 48px; }
 .game-result.lose { background: #5a5a5a; color: #fff; }
 .reveal-followup {
   margin: 0;
-  font-size: clamp(1.2rem, 3.4vw, 1.7rem);
+  font-size: 1.7rem;
   font-weight: 800;
   color: #b3231c;
   animation: pop .4s cubic-bezier(.3,1.6,.5,1);
@@ -419,7 +423,7 @@ main { padding: 20px 16px 48px; }
 
 /* Wheels (roulette + prize wheel) */
 .wheel-wrap {
-  --size: min(300px, 70vw, 42vh);
+  --size: 300px;
   position: relative;
   width: var(--size);
   height: var(--size);
@@ -535,7 +539,7 @@ main { padding: 20px 16px 48px; }
 /* Dice duel (3D) */
 .dice-row {
   display: flex;
-  gap: clamp(28px, 9vw, 70px);
+  gap: 70px;
   justify-content: center;
   width: 100%;
   padding: 44px 16px 14px;
@@ -756,7 +760,7 @@ main { padding: 20px 16px 48px; }
 .slot-machine { position: relative; margin: 0 44px; }
 .slot-announcer {
   min-height: 1.5em;
-  font-size: clamp(1.2rem, 3.4vw, 1.7rem);
+  font-size: 1.7rem;
   font-weight: 900;
   color: #b3231c;
   letter-spacing: .03em;
@@ -841,7 +845,7 @@ main { padding: 20px 16px 48px; }
   inset: 0;
   display: grid;
   place-items: center;
-  font-size: clamp(2.2rem, 8vw, 3.4rem);
+  font-size: 3.4rem;
   font-weight: 900;
   color: var(--gold);
   text-shadow: 0 0 6px #000, 0 4px 0 #7a1b1b, 0 0 30px #ffd166;
@@ -894,7 +898,7 @@ main { padding: 20px 16px 48px; }
   position: fixed;
   top: 12px;
   right: 12px;
-  z-index: 100;
+  z-index: 40;
   width: 42px;
   height: 42px;
   display: grid;
