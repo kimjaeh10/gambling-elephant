@@ -918,5 +918,14 @@ main { padding: 20px 16px 48px; }
 }
 .fs-btn:hover { background: rgba(0,0,0,.55); }
 .fs-btn[hidden] { display: none; }
+:fullscreen,
+:fullscreen * {
+  scrollbar-width: none;
+}
+:fullscreen::-webkit-scrollbar,
+:fullscreen *::-webkit-scrollbar {
+  display: none;
+}
+
 .fs-btn .fs-exit, :fullscreen .fs-btn .fs-enter { display: none; }
 :fullscreen .fs-btn .fs-exit { display: block; }
